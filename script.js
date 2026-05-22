@@ -2,6 +2,7 @@ const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
 const revealNodes = document.querySelectorAll(".reveal");
 const joinForm = document.querySelector("#join-form");
+const joinEmail = "";
 
 navToggle?.addEventListener("click", () => {
   const isOpen = siteNav.classList.toggle("is-open");
@@ -36,6 +37,10 @@ if ("IntersectionObserver" in window) {
 joinForm?.addEventListener("submit", (event) => {
   event.preventDefault();
 
+  if (!joinEmail) {
+    return;
+  }
+
   const formData = new FormData(joinForm);
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
@@ -52,6 +57,6 @@ joinForm?.addEventListener("submit", (event) => {
   ].join("\n");
 
   window.location.href =
-    `mailto:14priyanshi@gmail.com?subject=${encodeURIComponent(subject)}` +
+    `mailto:${joinEmail}?subject=${encodeURIComponent(subject)}` +
     `&body=${encodeURIComponent(body)}`;
 });
